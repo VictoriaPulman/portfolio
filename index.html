@@ -206,5 +206,431 @@
   </div>
 
   <script src="script.js"></script>
+
+<!-- === НАЧАЛО БЛОКА МАСКОТА КЕЙСА OZON (ЧТОБЫ ОТКЛЮЧИТЬ — ЗАКОММЕНТИРУЙ ЭТОТ БЛОК) === 
+<div id="ozon-mascot-widget">
+  <style>
+    #ozon-mascot {
+      position: fixed;
+      top: 140px;
+      left: 60px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #005BFF 0%, #F91155 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-family: 'Manrope', 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      box-shadow: 0 10px 28px rgba(0, 91, 255, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      will-change: transform, left, top;
+    }
+
+    #ozon-mascot:hover {
+      transform: scale(1.06);
+      box-shadow: 0 14px 34px rgba(249, 17, 85, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+    }
+
+    #ozon-mascot svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    #ozon-mascot .bar {
+      transform-origin: bottom;
+      animation: mascotPulse 1.6s ease-in-out infinite;
+    }
+    #ozon-mascot .bar:nth-child(2) { animation-delay: 0.2s; }
+    #ozon-mascot .bar:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes mascotPulse {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.55); }
+    }
+
+    @media (max-width: 768px) {
+      #ozon-mascot {
+        padding: 8px 14px;
+        font-size: 12px;
+      }
+    }
+  </style>
+
+  <a id="ozon-mascot" href="https://victoriapulman.ru" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none">
+      <rect class="bar" x="3" y="10" width="4" height="11" rx="1.5" fill="#FFFFFF"/>
+      <rect class="bar" x="10" y="5" width="4" height="16" rx="1.5" fill="#FFFFFF"/>
+      <rect class="bar" x="17" y="13" width="4" height="8" rx="1.5" fill="#FFFFFF"/>
+    </svg>
+    <span>Кейс Ozon • Дашборд</span>
+  </a>
+
+  <script>
+    (function () {
+      const el = document.getElementById('ozon-mascot');
+      if (!el) return;
+
+      let x = Math.min(window.innerWidth - 220, Math.max(20, window.innerWidth * 0.72));
+      let y = Math.min(window.innerHeight - 80, 140);
+      let vx = 0.55; // плавная скорость по X
+      let vy = 0.42; // плавная скорость по Y
+      let paused = false;
+
+      el.addEventListener('mouseenter', () => { paused = true; });
+      el.addEventListener('mouseleave', () => { paused = false; });
+
+      function animate() {
+        if (!paused) {
+          const rect = el.getBoundingClientRect();
+          const maxX = window.innerWidth - rect.width - 16;
+          const maxY = window.innerHeight - rect.height - 16;
+
+          x += vx;
+          y += vy;
+
+          if (x <= 16) { x = 16; vx = Math.abs(vx); }
+          if (x >= maxX) { x = maxX; vx = -Math.abs(vx); }
+          if (y <= 16) { y = 16; vy = Math.abs(vy); }
+          if (y >= maxY) { y = maxY; vy = -Math.abs(vy); }
+
+          el.style.left = x + 'px';
+          el.style.top = y + 'px';
+        }
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</div>
+ === КОНЕЦ БЛОКА МАСКОТА КЕЙСА OZON === -->
+
+ <!-- === МАСКОТ 2: ПРИЗРАК ГРАФИКОВ OZON === -->
+<!--
+<div id="ozon-mascot-2">
+  <style>
+    #ozon-mascot-2 a {
+      position: fixed; top: 160px; left: 80px; z-index: 9999;
+      display: inline-flex; align-items: center; text-decoration: none;
+      cursor: pointer; user-select: none; transition: transform 0.2s ease;
+    }
+    #ozon-mascot-2 a:hover { transform: scale(1.08); }
+    #ozon-mascot-2 span {
+      margin-left: -4px; padding: 10px 16px; border-radius: 999px;
+      background: linear-gradient(135deg, #005BFF 0%, #F91155 100%);
+      color: #FFFFFF; font-family: 'Manrope', 'Inter', sans-serif; font-size: 13px; font-weight: 600;
+      white-space: nowrap; box-shadow: 0 10px 26px rgba(249,17,85,0.32);
+      opacity: 0; transform: translateX(-10px) scale(0.95); pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    #ozon-mascot-2 a:hover span, #ozon-mascot-2 a.is-parked span { opacity: 1; transform: translateX(0) scale(1); }
+  </style>
+  <a href="https://victoriapulman.ru" target="_blank" rel="noopener">
+    <svg width="74" height="74" viewBox="0 0 80 80" fill="none" style="filter:drop-shadow(0 10px 22px rgba(249,17,85,0.35));">
+      <defs>
+        <linearGradient id="ghostGrad2" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#005BFF"/>
+          <stop offset="100%" stop-color="#F91155"/>
+        </linearGradient>
+      </defs>
+      <path d="M16 40C16 24.536 28.536 12 44 12C59.464 12 72 24.536 72 40V64L62.6 56.5L53.3 64L44 56.5L34.6 64L25.3 56.5L16 64V40Z" fill="url(#ghostGrad2)"/>
+      <circle cx="36" cy="36" r="6.5" fill="#FFFFFF"/>
+      <circle cx="54" cy="36" r="6.5" fill="#FFFFFF"/>
+      <circle cx="38" cy="36" r="3.2" fill="#005BFF"/>
+      <circle cx="56" cy="36" r="3.2" fill="#005BFF"/>
+      <circle cx="8" cy="40" r="3.5" fill="#F91155">
+        <animate attributeName="opacity" values="0.2;1;0.2" dur="1.2s" repeatCount="indefinite"/>
+      </circle>
+    </svg>
+    <span>Открыть дашборд Ozon</span>
+  </a>
+  <script>
+    (function () {
+      const link = document.querySelector('#ozon-mascot-2 a');
+      if (!link) return;
+      let x = Math.min(window.innerWidth - 260, Math.max(24, window.innerWidth * 0.72)), y = 150, vx = 0.65, vy = 0.48, paused = false, parked = false;
+      const startTime = Date.now();
+      link.addEventListener('mouseenter', () => { paused = true; });
+      link.addEventListener('mouseleave', () => { paused = false; });
+      function loop() {
+        if (!paused) {
+          const r = link.getBoundingClientRect();
+          if (!parked && Date.now() - startTime > 18000) { parked = true; link.classList.add('is-parked'); }
+          if (parked) {
+            x += (window.innerWidth - r.width - 28 - x) * 0.04;
+            y += (window.innerHeight - r.height - 28 - y) * 0.04;
+          } else {
+            x += vx; y += vy;
+            if (x <= 16) { x = 16; vx = Math.abs(vx); }
+            if (x >= window.innerWidth - 110) { x = window.innerWidth - 110; vx = -Math.abs(vx); }
+            if (y <= 16) { y = 16; vy = Math.abs(vy); }
+            if (y >= window.innerHeight - 100) { y = window.innerHeight - 100; vy = -Math.abs(vy); }
+          }
+          link.style.left = x + 'px'; link.style.top = y + 'px';
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</div>-->
+
+
+
+
+
+
+
+<!-- === НАЧАЛО БЛОКА МАСКОТА «ПУШИСТИК OZON» (ЧТОБЫ ОТКЛЮЧИТЬ — ЗАКОММЕНТИРУЙ ЭТОТ БЛОК) === -->
+<div id="ozon-fluffy-widget">
+  <style>
+    #ozon-fluffy-link {
+      position: fixed;
+      top: 160px;
+      left: 80px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      cursor: pointer;
+      user-select: none;
+      will-change: left, top, transform;
+      transition: transform 0.2s ease;
+    }
+
+    #ozon-fluffy-link:hover {
+      transform: scale(1.08);
+    }
+
+    #ozon-fluffy-canvas {
+      width: 78px;
+      height: 78px;
+      display: block;
+      filter: drop-shadow(0 12px 24px rgba(0, 91, 255, 0.35));
+    }
+
+    #ozon-fluffy-bubble {
+      margin-left: -6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #005BFF 0%, #F91155 100%);
+      color: #FFFFFF;
+      font-family: 'Manrope', 'Inter', -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(249, 17, 85, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      opacity: 0;
+      transform: translateX(-10px) scale(0.95);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    #ozon-fluffy-link:hover #ozon-fluffy-bubble,
+    #ozon-fluffy-link.is-parked #ozon-fluffy-bubble {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+
+    @media (max-width: 768px) {
+      #ozon-fluffy-canvas {
+        width: 64px;
+        height: 64px;
+      }
+      #ozon-fluffy-bubble {
+        font-size: 12px;
+        padding: 8px 13px;
+      }
+    }
+  </style>
+
+  <a id="ozon-fluffy-link" href="https://victoriapulman.ru" target="_blank" rel="noopener">
+    <canvas id="ozon-fluffy-canvas" width="156" height="156"></canvas>
+    <span id="ozon-fluffy-bubble">Посмотрим цифры Ozon?</span>
+  </a>
+
+  <script>
+    (function () {
+      const link = document.getElementById('ozon-fluffy-link');
+      const canvas = document.getElementById('ozon-fluffy-canvas');
+      if (!link || !canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      // Параметры движения
+      let x = Math.min(window.innerWidth - 260, Math.max(24, window.innerWidth * 0.72));
+      let y = 150;
+      let vx = 0.65;
+      let vy = 0.48;
+      let paused = false;
+      let parked = false;
+      const startTime = Date.now();
+      const parkAfterMs = 18000; // Через 18 сек аккуратно паркуется в правый нижний угол
+
+      // Координаты курсора для слежения глаз
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+
+      link.addEventListener('mouseenter', () => { paused = true; });
+      link.addEventListener('mouseleave', () => { paused = false; });
+
+      // Генерация ворсинок пушистика
+      const strands = [];
+      const count = 95;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+        strands.push({
+          angle: angle,
+          len: 18 + Math.random() * 14,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.04 + Math.random() * 0.03,
+          isPink: Math.sin(angle * 2) > 0.1
+        });
+      }
+
+      let tick = 0;
+
+      function drawFluffy() {
+        tick += 1;
+        ctx.clearRect(0, 0, 156, 156);
+        const cx = 78;
+        const cy = 78;
+
+        // 1. Рисуем пушистые колышущиеся ворсинки по контуру
+        strands.forEach((s) => {
+          const wave = Math.sin(tick * s.speed + s.phase) * 0.12;
+          const a = s.angle + wave;
+          const rStart = 36;
+          const rEnd = 36 + s.len;
+
+          const x1 = cx + Math.cos(a) * rStart;
+          const y1 = cy + Math.sin(a) * rStart;
+          const x2 = cx + Math.cos(a + wave * 0.8) * rEnd;
+          const y2 = cy + Math.sin(a + wave * 0.8) * rEnd;
+
+          const grad = ctx.createLinearGradient(x1, y1, x2, y2);
+          if (s.isPink) {
+            grad.addColorStop(0, '#005BFF');
+            grad.addColorStop(1, '#F91155');
+          } else {
+            grad.addColorStop(0, '#F91155');
+            grad.addColorStop(1, '#005BFF');
+          }
+
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.quadraticCurveTo(
+            cx + Math.cos(a - 0.15) * (rStart + s.len * 0.6),
+            cy + Math.sin(a - 0.15) * (rStart + s.len * 0.6),
+            x2,
+            y2
+          );
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 5.5;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        });
+
+        // 2. Объёмное пушистое тело
+        const bodyGrad = ctx.createRadialGradient(cx - 12, cy - 14, 6, cx, cy, 46);
+        bodyGrad.addColorStop(0, '#FFFFFF');
+        bodyGrad.addColorStop(0.25, '#005BFF');
+        bodyGrad.addColorStop(0.85, '#F91155');
+        bodyGrad.addColorStop(1, '#005BFF');
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 44, 0, Math.PI * 2);
+        ctx.fillStyle = bodyGrad;
+        ctx.fill();
+
+        // 3. Глазки, следящие за курсором
+        const rect = canvas.getBoundingClientRect();
+        const screenCx = rect.left + rect.width / 2;
+        const screenCy = rect.top + rect.height / 2;
+        const dx = mouseX - screenCx;
+        const dy = mouseY - screenCy;
+        const dist = Math.hypot(dx, dy) || 1;
+        const lookX = (dx / dist) * Math.min(4.5, dist * 0.03);
+        const lookY = (dy / dist) * Math.min(4.5, dist * 0.03);
+
+        [-14, 14].forEach((offsetX) => {
+          // Белок глаза
+          ctx.beginPath();
+          ctx.arc(cx + offsetX, cy - 3, 10.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+
+          // Зрачок (в фирменном синем #005BFF)
+          ctx.beginPath();
+          ctx.arc(cx + offsetX + lookX, cy - 3 + lookY, 5.2, 0, Math.PI * 2);
+          ctx.fillStyle = '#005BFF';
+          ctx.fill();
+
+          // Световой блик в глазу
+          ctx.beginPath();
+          ctx.arc(cx + offsetX + lookX - 1.8, cy - 5 + lookY, 1.8, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+        });
+      }
+
+      function loop() {
+        drawFluffy();
+
+        if (!paused) {
+          const rect = link.getBoundingClientRect();
+          const targetX = window.innerWidth - rect.width - 28;
+          const targetY = window.innerHeight - rect.height - 28;
+
+          if (!parked && Date.now() - startTime > parkAfterMs) {
+            parked = true;
+            link.classList.add('is-parked');
+          }
+
+          if (parked) {
+            // Плавная парковка в правый нижний угол
+            x += (targetX - x) * 0.04;
+            y += (targetY - y) * 0.04;
+          } else {
+            const maxX = window.innerWidth - 110;
+            const maxY = window.innerHeight - 100;
+            x += vx;
+            y += vy;
+
+            if (x <= 16) { x = 16; vx = Math.abs(vx); }
+            if (x >= maxX) { x = maxX; vx = -Math.abs(vx); }
+            if (y <= 16) { y = 16; vy = Math.abs(vy); }
+            if (y >= maxY) { y = maxY; vy = -Math.abs(vy); }
+          }
+
+          link.style.left = x + 'px';
+          link.style.top = y + 'px';
+        }
+
+        requestAnimationFrame(loop);
+      }
+
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</div>
+ <!--=== КОНЕЦ БЛОКА МАСКОТА «ПУШИСТИК OZON» === -->
+
+
+
+
+
 </body>
 </html>
