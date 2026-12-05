@@ -125,12 +125,12 @@ const projects = [
 ------------------------------------------------------------------------------ */
 const certificates = [
   {
-    title: "Профессия «Аналитик данных» (в процессе обучения)",
+    title: "Профессия «Аналитик данных»",
     badge: "Data Analytics",
     platform: "Eduson Academy",
     year: "2026",
-    credentialId: "Дипломный проект защищён / в процессе",
-    image: "",
+    credentialId: "Дипломный проект защищён",
+    image: "assets/certificates/cert5.png",
     verifyUrl: "https://eduson.academy/data-analyst"
   },
   {
