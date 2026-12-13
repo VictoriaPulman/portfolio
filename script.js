@@ -529,17 +529,17 @@ function closeModal(modal) {
   document.body.style.overflow = "";
 }
 
-document.querySelectorAll(".modal-overlay").forEach(function (overlay) {
-  overlay.addEventListener("click", function (event) {
-    if (event.target === overlay) closeModal(overlay);
-  });
+document.addEventListener("click", function (event) {
+  if (event.target.classList.contains("modal-overlay")) {
+    closeModal(event.target);
+    return;
+  }
+  const closeBtn = event.target.closest("[data-close-modal]");
+  if (closeBtn) {
+    closeModal(closeBtn.closest(".modal-overlay"));
+  }
 });
 
-document.querySelectorAll("[data-close-modal]").forEach(function (btn) {
-  btn.addEventListener("click", function () {
-    closeModal(btn.closest(".modal-overlay"));
-  });
-});
 
 document.addEventListener("keydown", function (event) {
   const projectOpen = projectModal && projectModal.classList.contains("open");
@@ -639,3 +639,253 @@ document.addEventListener("DOMContentLoaded", function () {
 
   initContactForm();
 });
+
+/* =============================================================================
+   ЮРИДИЧЕСКИЕ ДОКУМЕНТЫ И COOKIE-БАННЕР
+   ============================================================================= */
+const YM_COUNTER_ID = 112445713;
+const COOKIE_STORAGE_KEY = "vp_cookie_consent_v1";
+
+const LEGAL_DOCS = {
+  privacy: {
+    kicker: "Правовая информация",
+    title: "Политика конфиденциальности",
+    html:
+      '<div class="legal-doc">' +
+        "<p><strong>Оператор персональных данных:</strong> Пульман Виктория (физическое лицо, г. Санкт-Петербург).<br />" +
+        '<strong>Контактный email:</strong> <a href="mailto:pulmanvictoria@gmail.com">pulmanvictoria@gmail.com</a></p>' +
+        "<h3>1. Общие положения</h3>" +
+        "<p>Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта-портфолио (далее — Сайт) в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».</p>" +
+        "<h3>2. Какие данные собираются</h3>" +
+        "<ul>" +
+          "<li>Имя, контактные данные (email, телефон, ссылка на профиль/мессенджер) и текст сообщения, добровольно указанные в форме обратной связи.</li>" +
+          "<li>Обезличенные технические данные (файлы cookie, IP-адрес, сведения о браузере и действиях на страницах), собираемые с помощью сервиса веб-аналитики Яндекс Метрика при наличии согласия пользователя.</li>" +
+        "</ul>" +
+        "<h3>3. Цели обработки данных</h3>" +
+        "<ul>" +
+          "<li>Связь с пользователем по его обращению, обсуждение предложений о работе и проектных задач.</li>" +
+          "<li>Анализ посещаемости и улучшение удобства работы Сайта.</li>" +
+        "</ul>" +
+        "<h3>4. Передача и хранение данных</h3>" +
+        "<p>Данные из формы обратной связи передаются для обработки Оператору (включая запись в защищённую таблицу учёта обращений на базе сервисов Google). Данные не передаются третьим лицам в рекламных целях и хранятся до достижения целей обратной связи или отзыва согласия.</p>" +
+        "<h3>5. Права пользователя</h3>" +
+        '<p>Вы вправе запросить уточнение, блокирование или удаление своих персональных данных, а также отозвать согласие, направив письмо на <a href="mailto:pulmanvictoria@gmail.com">pulmanvictoria@gmail.com</a>.</p>' +
+      "</div>"
+  },
+  consent: {
+    kicker: "152-ФЗ",
+    title: "Согласие на обработку персональных данных",
+    html:
+      '<div class="legal-doc">' +
+        "<p>Заполняя форму обратной связи и проставляя отметку в чекбоксе, я свободно, своей волей и в своём интересе даю согласие <strong>Пульман Виктории</strong> (г. Санкт-Петербург, email: pulmanvictoria@gmail.com) на обработку моих персональных данных: имени, контактных данных (телефона, электронной почты, аккаунта в мессенджере/соцсети) и сведений, указанных в тексте сообщения.</p>" +
+        "<h3>Цели и действия с данными</h3>" +
+        "<p>Обработка осуществляется в целях рассмотрения моего обращения и обратной связи со мной и включает сбор, запись, систематизацию, накопление, хранение, уточнение, использование и удаление данных с использованием средств автоматизации (в том числе через инфраструктуру Google для учёта заявок).</p>" +
+        "<h3>Срок действия и отзыв</h3>" +
+        '<p>Согласие действует до достижения целей обработки или до момента его отзыва. Согласие может быть отозвано в любой момент путём направления уведомления в свободной форме на адрес <a href="mailto:pulmanvictoria@gmail.com">pulmanvictoria@gmail.com</a>.</p>' +
+      "</div>"
+  }
+};
+
+function clearYandexMetrikaCookies() {
+  document.cookie.split(";").forEach(function (c) {
+    const name = c.split("=")[0].trim();
+    if (name.indexOf("_ym") === 0) {
+      document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+      document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=." + location.hostname + ";";
+    }
+  });
+}
+
+function applyCookiePreferences(prefs) {
+  window["disableYaCounter" + YM_COUNTER_ID] = !prefs.analytics;
+  if (!prefs.analytics) {
+    clearYandexMetrikaCookies();
+  }
+}
+
+function getSavedCookiePreferences() {
+  try {
+    const raw = localStorage.getItem(COOKIE_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function saveCookiePreferences(prefs) {
+  try {
+    localStorage.setItem(COOKIE_STORAGE_KEY, JSON.stringify(prefs));
+  } catch (e) {}
+  applyCookiePreferences(prefs);
+  const banner = document.getElementById("cookie-banner");
+  if (banner) banner.classList.remove("is-visible");
+}
+
+function openLegalModal(type) {
+  const modal = document.getElementById("legal-modal");
+  const body = document.getElementById("legal-modal-body");
+  if (!modal || !body) return;
+
+  if (type === "cookies") {
+    const saved = getSavedCookiePreferences();
+    const analyticsChecked = saved ? Boolean(saved.analytics) : true;
+
+    body.innerHTML =
+      '<span class="modal-kicker">Конфиденциальность</span>' +
+      '<h2 class="modal-title" id="lm-title">Настройки файлов cookie</h2>' +
+      '<div class="legal-doc">' +
+        "<p>Файлы cookie — это небольшие текстовые фрагменты, которые браузер сохраняет при посещении страниц. Вы можете выбрать, какие категории разрешить:</p>" +
+        '<label class="cookie-option">' +
+          "<div>" +
+            "<strong>Технические (необходимые)</strong>" +
+            "<span>Нужны для корректной работы сайта и сохранения вашего выбора настроек cookie. Отключить нельзя.</span>" +
+          "</div>" +
+          '<input type="checkbox" checked disabled />' +
+        "</label>" +
+        '<label class="cookie-option">' +
+          "<div>" +
+            "<strong>Аналитические (Яндекс Метрика)</strong>" +
+            "<span>Помогают понимать, какие разделы и проекты интересны посетителям. Данные собираются в обезличенном виде.</span>" +
+          "</div>" +
+          '<input type="checkbox" id="cookie-analytics-toggle"' + (analyticsChecked ? " checked" : "") + " />" +
+        "</label>" +
+        '<div class="legal-actions">' +
+          '<button type="button" class="btn btn-primary" id="save-cookie-prefs-btn">Сохранить выбор</button>' +
+          '<button type="button" class="btn btn-outline" id="accept-all-cookies-modal-btn">Принять все</button>' +
+        "</div>" +
+      "</div>";
+
+    openModal(modal);
+
+    document.getElementById("save-cookie-prefs-btn").addEventListener("click", function () {
+      const allowAnalytics = document.getElementById("cookie-analytics-toggle").checked;
+      saveCookiePreferences({ necessary: true, analytics: allowAnalytics });
+      closeModal(modal);
+    });
+
+    document.getElementById("accept-all-cookies-modal-btn").addEventListener("click", function () {
+      saveCookiePreferences({ necessary: true, analytics: true });
+      closeModal(modal);
+    });
+    return;
+  }
+
+  const doc = LEGAL_DOCS[type];
+  if (!doc) return;
+
+  body.innerHTML =
+    '<span class="modal-kicker">' + doc.kicker + "</span>" +
+    '<h2 class="modal-title" id="lm-title">' + doc.title + "</h2>" +
+    doc.html;
+
+  openModal(modal);
+}
+
+function initLegalAndCookies() {
+  drawCookieMiniChart();
+
+  const saved = getSavedCookiePreferences();
+  const banner = document.getElementById("cookie-banner");
+
+  if (saved) {
+    applyCookiePreferences(saved);
+  } else if (banner) {
+    setTimeout(function () {
+      banner.classList.add("is-visible");
+    }, 350);
+  }
+
+
+  document.querySelectorAll("[data-open-legal]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      openLegalModal(btn.dataset.openLegal);
+    });
+  });
+
+  const acceptBtn = document.getElementById("cookie-accept-btn");
+  if (acceptBtn) {
+    acceptBtn.addEventListener("click", function () {
+      saveCookiePreferences({ necessary: true, analytics: true });
+    });
+  }
+
+  const settingsBtn = document.getElementById("cookie-settings-btn");
+  if (settingsBtn) {
+    settingsBtn.addEventListener("click", function () {
+      openLegalModal("cookies");
+    });
+  }
+}
+
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initLegalAndCookies);
+} else {
+  initLegalAndCookies();
+}
+
+
+function drawCookieMiniChart() {
+  const canvas = document.getElementById("cookie-chart-canvas");
+  if (!canvas || !canvas.getContext) return;
+
+  const dpr = window.devicePixelRatio || 1;
+  const w = 76;
+  const h = 48;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, w, h);
+
+  // Тонкая базовая ось
+  ctx.strokeStyle = "#93c5fd";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(8, 40);
+  ctx.lineTo(68, 40);
+  ctx.stroke();
+
+  // Оранжевые столбцы
+  const bars = "12,22,16,29".split(",").map(Number);
+  const barWidth = 9;
+  const gap = 6;
+  const startX = 11;
+
+  ctx.fillStyle = "#fb923c";
+  bars.forEach(function (val, i) {
+    const x = startX + i * (barWidth + gap);
+    const y = 40 - val;
+    ctx.beginPath();
+    ctx.roundRect(x, y, barWidth, val, [2, 2, 0, 0]);
+    ctx.fill();
+  });
+
+  // Синяя линия графика поверх столбцов
+  const points = bars.map(function (val, i) {
+    return {
+      x: startX + i * (barWidth + gap) + barWidth / 2,
+      y: 40 - val - 4
+    };
+  });
+
+  ctx.strokeStyle = "#38bdf8";
+  ctx.lineWidth = 2;
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  points.forEach(function (pt, i) {
+    if (i === 0) ctx.moveTo(pt.x, pt.y);
+    else ctx.lineTo(pt.x, pt.y);
+  });
+  ctx.stroke();
+
+  // Акцентные точки на линии
+  ctx.fillStyle = "#e0f2fe";
+  points.forEach(function (pt) {
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}

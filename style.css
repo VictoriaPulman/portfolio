@@ -1007,6 +1007,247 @@ img {
 }
 
 /* =========================================================
+   Согласие в форме, юридическое модальное окно и Cookie-баннер
+   ========================================================= */
+.contact-form .consent-label {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.contact-form .consent-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.contact-form .consent-label span {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.form-policy-note {
+  margin: -4px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.link-btn {
+  display: inline;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  color: #1743bd;
+}
+
+/* Юридическое модальное окно */
+.modal-legal {
+  max-width: 720px;
+  height: auto;
+  max-height: 85vh;
+}
+
+.legal-doc h3 {
+  margin: 18px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.legal-doc p,
+.legal-doc li {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.legal-doc ul {
+  margin: 0 0 10px;
+  padding-left: 18px;
+}
+
+.cookie-option {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.cookie-option strong {
+  display: block;
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.cookie-option span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cookie-option input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.legal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* Плашка Cookie внизу экрана */
+.cookie-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 120;
+  width: 100%;
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  color: #ffffff;
+  border-radius: 18px 18px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 -10px 32px rgba(15, 23, 42, 0.22);
+  transform: translateY(100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, visibility 0.55s;
+}
+
+.cookie-banner.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.cookie-banner-inner {
+  width: min(1160px, calc(100% - 32px));
+  margin: 0 auto;
+  min-height: 112px;
+  padding: 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.cookie-banner-main {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+#cookie-chart-canvas {
+  flex-shrink: 0;
+  width: 76px;
+  height: 48px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.cookie-banner-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+.cookie-banner .link-btn {
+  color: #fde047;
+  font-weight: 600;
+}
+
+.cookie-banner .link-btn:hover {
+  color: #fef08a;
+}
+
+.cookie-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cookie-banner .btn-outline {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+.cookie-banner .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.cookie-banner .btn-primary {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.cookie-banner .btn-primary:hover {
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+@media (max-width: 768px) {
+  .cookie-banner-inner {
+    width: calc(100% - 24px);
+    flex-direction: column;
+    align-items: stretch;
+    min-height: auto;
+    padding: 16px 0;
+    gap: 14px;
+  }
+
+  .cookie-banner-actions {
+    justify-content: flex-end;
+  }
+}
+
+@media print {
+  .cookie-banner {
+    display: none !important;
+  }
+}
+
+
+
+
+/* =========================================================
    Печать / PDF
    ========================================================= */
 @media print {
