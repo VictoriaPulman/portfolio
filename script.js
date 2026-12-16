@@ -129,7 +129,7 @@ const certificates = [
     badge: "Data Analytics",
     platform: "Eduson Academy",
     year: "2026",
-    credentialId: "Дипломный проект защищён",
+    credentialId: "E901899168472678D6282374",
     image: "assets/certificates/cert5.png",
     verifyUrl: "https://eduson.academy/data-analyst"
   },
