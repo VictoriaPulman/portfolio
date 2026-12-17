@@ -19,8 +19,10 @@ const skills = [
   { name: "UX-проектирование дашбордов", percent: 80 },
   { name: "SQL (JOIN, CTE, агрегация, оконные функции)", percent: 75 },
   { name: "Excel / Google Таблицы (сводные, формулы)", percent: 75 },
-  { name: "Продуктовые метрики и A/B-тесты", percent: 70 },
-  { name: "Python (pandas, seaborn, matplotlib)", percent: 60 }
+  { name: "Продуктовые и e-commerce метрики, A/B-тесты", percent: 70 },
+  { name: "Python (pandas, seaborn, matplotlib)", percent: 60 },
+  { name: "ИИ-инструменты, AI-агенты и вайб-кодинг", percent: 75 },
+  { name: "Автоматизация, парсинг и интеграции через API", percent: 65 }
 ];
 
 /* -----------------------------------------------------------------------------
@@ -133,6 +135,16 @@ const certificates = [
     image: "assets/certificates/cert5.png",
     verifyUrl: "https://eduson.academy/data-analyst"
   },
+    {
+    title: "AI Analytics Week",
+    badge: "AI Analytics",
+    platform: "Yandex",
+    year: "2026",
+    credentialId: "AI_Analytics_Week_1370",
+    image: "assets/certificates/cert6.png",
+    verifyUrl: "https://lms.yandex.com/projects/profile/docs?id=bc77c7dc-0894-45d0-9214-8239092669a5"
+  },
+
   {
     title: "SQL для анализа данных: практический тренажёр",
     badge: "SQL",
